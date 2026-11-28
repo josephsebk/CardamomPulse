@@ -1,100 +1,100 @@
 {
-  "updated_at": "2026-11-27T21:32:56.072778Z",
+  "updated_at": "2026-11-28T20:28:55.668305Z",
   "spot_price": {
-    "date": "2026-11-27",
-    "avg_price": 2883.9006555128863,
-    "max_price": 4013.0,
-    "daily_change": 25.4,
-    "daily_change_pct": 0.89,
-    "volume_kg": 139785.2,
-    "adj_price": 2885.0
+    "date": "2026-11-28",
+    "avg_price": 2873.4495089725438,
+    "max_price": 3534.0,
+    "daily_change": -10.5,
+    "daily_change_pct": -0.36,
+    "volume_kg": 112794.1,
+    "adj_price": 2874.9
   },
   "forecasts": [
     {
       "horizon_days": 1,
-      "target_date": "2026-11-28",
-      "predicted_price": 2876.5,
+      "target_date": "2026-11-29",
+      "predicted_price": 2865.5,
       "model_version": "v3.0",
-      "lower_bound": 2820.9,
-      "upper_bound": 2944.5
+      "lower_bound": 2810.5,
+      "upper_bound": 2933.0
     },
     {
       "horizon_days": 2,
-      "target_date": "2026-11-29",
-      "predicted_price": 2880.2,
+      "target_date": "2026-11-30",
+      "predicted_price": 2867.6,
       "model_version": "v3.0",
-      "lower_bound": 2812.4,
-      "upper_bound": 2971.7
+      "lower_bound": 2800.2,
+      "upper_bound": 2958.3
     },
     {
       "horizon_days": 3,
-      "target_date": "2026-11-30",
-      "predicted_price": 2877.0,
+      "target_date": "2026-12-01",
+      "predicted_price": 2866.2,
       "model_version": "v3.0",
-      "lower_bound": 2795.6,
-      "upper_bound": 2979.4
+      "lower_bound": 2786.2,
+      "upper_bound": 2967.0
     },
     {
       "horizon_days": 4,
-      "target_date": "2026-12-01",
-      "predicted_price": 2875.6,
+      "target_date": "2026-12-02",
+      "predicted_price": 2867.8,
       "model_version": "v3.0",
-      "lower_bound": 2774.4,
-      "upper_bound": 3007.9
+      "lower_bound": 2767.2,
+      "upper_bound": 2999.2
     },
     {
       "horizon_days": 5,
-      "target_date": "2026-12-02",
-      "predicted_price": 2877.4,
+      "target_date": "2026-12-03",
+      "predicted_price": 2870.5,
       "model_version": "v3.0",
-      "lower_bound": 2766.7,
-      "upper_bound": 3008.0
+      "lower_bound": 2761.4,
+      "upper_bound": 2999.8
     },
     {
       "horizon_days": 6,
-      "target_date": "2026-12-03",
-      "predicted_price": 2879.3,
+      "target_date": "2026-12-04",
+      "predicted_price": 2872.2,
       "model_version": "v3.0",
-      "lower_bound": 2770.1,
-      "upper_bound": 3007.3
+      "lower_bound": 2763.6,
+      "upper_bound": 2998.9
     },
     {
       "horizon_days": 7,
-      "target_date": "2026-12-04",
-      "predicted_price": 2882.7,
+      "target_date": "2026-12-05",
+      "predicted_price": 2873.0,
       "model_version": "v3.0",
-      "lower_bound": 2754.6,
-      "upper_bound": 3022.1
+      "lower_bound": 2745.8,
+      "upper_bound": 3011.5
     },
     {
       "horizon_days": 14,
-      "target_date": "2026-12-11",
-      "predicted_price": 2884.7,
+      "target_date": "2026-12-12",
+      "predicted_price": 2874.4,
       "model_version": "v3.0",
-      "lower_bound": 2742.4,
-      "upper_bound": 3021.3
+      "lower_bound": 2733.2,
+      "upper_bound": 3010.1
     },
     {
       "horizon_days": 28,
-      "target_date": "2026-12-25",
-      "predicted_price": 2885.0,
+      "target_date": "2026-12-26",
+      "predicted_price": 2874.9,
       "model_version": "v3.0",
-      "lower_bound": 2698.3,
-      "upper_bound": 3177.4
+      "lower_bound": 2688.9,
+      "upper_bound": 3166.4
     },
     {
       "horizon_days": 90,
-      "target_date": "2027-02-25",
-      "predicted_price": 3084.5,
+      "target_date": "2027-02-26",
+      "predicted_price": 3073.0,
       "model_version": "v3.0",
-      "lower_bound": 2682.9,
-      "upper_bound": 3581.1
+      "lower_bound": 2672.9,
+      "upper_bound": 3567.8
     }
   ],
   "regime": {
     "bear_probability": 0.008,
     "label": "LOW",
-    "forecast_date": "2026-11-27"
+    "forecast_date": "2026-11-28"
   },
   "model_version": "v3.0"
 }

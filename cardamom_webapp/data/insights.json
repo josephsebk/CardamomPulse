@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27T21:32:56.072778Z",
+  "updated_at": "2026-11-28T20:28:55.668305Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -84,13 +84,13 @@
         "avg_price": 2771.0,
         "max_price": 7070.0,
         "min_price": 1999.0,
-        "total_volume_mt": 27491.0
+        "total_volume_mt": 27604.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-11-27",
-      "total_trading_days": 3231
+      "end": "2026-11-28",
+      "total_trading_days": 3232
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -101,13 +101,13 @@
         "month": 1,
         "month_name": "Jan",
         "avg_price": 1733.0,
-        "deviation_pct": 7.9
+        "deviation_pct": 7.8
       },
       {
         "month": 2,
         "month_name": "Feb",
         "avg_price": 1614.0,
-        "deviation_pct": 0.5
+        "deviation_pct": 0.4
       },
       {
         "month": 3,
@@ -119,13 +119,13 @@
         "month": 4,
         "month_name": "Apr",
         "avg_price": 1465.0,
-        "deviation_pct": -8.8
+        "deviation_pct": -8.9
       },
       {
         "month": 5,
         "month_name": "May",
         "avg_price": 1420.0,
-        "deviation_pct": -11.6
+        "deviation_pct": -11.7
       },
       {
         "month": 6,
@@ -137,7 +137,7 @@
         "month": 7,
         "month_name": "Jul",
         "avg_price": 1638.0,
-        "deviation_pct": 2.0
+        "deviation_pct": 1.9
       },
       {
         "month": 8,
@@ -160,8 +160,8 @@
       {
         "month": 11,
         "month_name": "Nov",
-        "avg_price": 1639.0,
-        "deviation_pct": 2.0
+        "avg_price": 1644.0,
+        "deviation_pct": 2.3
       },
       {
         "month": 12,
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2884.0,
+      "end_price": 2873.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 114.2
+      "change_pct": 113.4
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 384.0,
+      "last_90d_rain_mm": 377.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 92.98,
-      "monthly_change_pct": -2.34,
+      "current_rate": 92.99,
+      "monthly_change_pct": -2.27,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -287,9 +287,9 @@
       "n_obs": 376
     },
     {
-      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
-      "premium_pct": 0.03,
-      "n_obs": 397
+      "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
+      "premium_pct": 0.0,
+      "n_obs": 63
     },
     {
       "auctioneer": "STATE TRADING CORPORATION",
@@ -297,14 +297,14 @@
       "n_obs": 124
     },
     {
-      "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
-      "premium_pct": 0.0,
-      "n_obs": 63
-    },
-    {
       "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
       "premium_pct": 0.0,
       "n_obs": 177
+    },
+    {
+      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
+      "premium_pct": -0.01,
+      "n_obs": 396
     },
     {
       "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
@@ -319,12 +319,7 @@
     {
       "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
       "premium_pct": -0.05,
-      "n_obs": 320
-    },
-    {
-      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
-      "premium_pct": -0.05,
-      "n_obs": 40
+      "n_obs": 321
     },
     {
       "auctioneer": "Header Systems (India) Limited, Nedumkandam",
@@ -332,19 +327,24 @@
       "n_obs": 415
     },
     {
+      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
+      "premium_pct": -0.06,
+      "n_obs": 41
+    },
+    {
       "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
       "premium_pct": -0.07,
       "n_obs": 399
     },
     {
+      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+      "premium_pct": -0.07,
+      "n_obs": 68
+    },
+    {
       "auctioneer": "Green Cardamom Trading Company",
       "premium_pct": -0.08,
       "n_obs": 141
-    },
-    {
-      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
-      "premium_pct": -0.14,
-      "n_obs": 69
     },
     {
       "auctioneer": "Cardamom Planters' Association, Santhanpara",
@@ -475,7 +475,7 @@
   "farmer_qa": [
     {
       "question": "When is the best time to sell my harvest?",
-      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.4% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.6% below average.",
+      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.4% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.7% below average.",
       "category": "selling"
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92883/kg are 4.5x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92873/kg are 4.5x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
