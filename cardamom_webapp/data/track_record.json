@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:28:55.668305Z",
+  "updated_at": "2026-11-29T20:48:25.546238Z",
   "model_version": "v3.0",
   "total_predictions": 1894,
   "window": 30,
@@ -183,29 +183,29 @@
   },
   "aci_state": {
     "1": {
-      "alpha_t": 0.192,
-      "n_updates": 3,
-      "empirical_coverage": 1.0
+      "alpha_t": 0.18,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "2": {
-      "alpha_t": 0.188,
-      "n_updates": 2,
-      "empirical_coverage": 1.0
+      "alpha_t": 0.18,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "3": {
-      "alpha_t": 0.22,
-      "n_updates": 2,
-      "empirical_coverage": 1.0
+      "alpha_t": 0.212,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "4": {
-      "alpha_t": 0.184,
-      "n_updates": 1,
-      "empirical_coverage": 0.75
+      "alpha_t": 0.18,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "5": {
-      "alpha_t": 0.204,
-      "n_updates": 1,
-      "empirical_coverage": 1.0
+      "alpha_t": 0.2,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "6": {
       "alpha_t": 0.24,
