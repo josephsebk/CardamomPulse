@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T20:48:25.546238Z",
+  "updated_at": "2026-12-01T02:55:12.137210Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -81,16 +81,16 @@
       },
       {
         "year": 2026,
-        "avg_price": 2771.0,
+        "avg_price": 2772.0,
         "max_price": 7070.0,
         "min_price": 1999.0,
-        "total_volume_mt": 27604.0
+        "total_volume_mt": 27741.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-11-28",
-      "total_trading_days": 3232
+      "end": "2026-11-30",
+      "total_trading_days": 3233
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -113,7 +113,7 @@
         "month": 3,
         "month_name": "Mar",
         "avg_price": 1477.0,
-        "deviation_pct": -8.1
+        "deviation_pct": -8.2
       },
       {
         "month": 4,
@@ -143,13 +143,13 @@
         "month": 8,
         "month_name": "Aug",
         "avg_price": 1722.0,
-        "deviation_pct": 7.2
+        "deviation_pct": 7.1
       },
       {
         "month": 9,
         "month_name": "Sep",
         "avg_price": 1822.0,
-        "deviation_pct": 13.4
+        "deviation_pct": 13.3
       },
       {
         "month": 10,
@@ -160,8 +160,8 @@
       {
         "month": 11,
         "month_name": "Nov",
-        "avg_price": 1644.0,
-        "deviation_pct": 2.3
+        "avg_price": 1648.0,
+        "deviation_pct": 2.5
       },
       {
         "month": 12,
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2873.0,
+      "end_price": 2874.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 113.4
+      "change_pct": 113.5
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 373.0,
+      "last_90d_rain_mm": 365.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 92.98,
-      "monthly_change_pct": -2.07,
+      "current_rate": 92.29,
+      "monthly_change_pct": -2.76,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -264,7 +264,7 @@
     {
       "auctioneer": "IDUKKI Dist.TRADITIONAL CARDAMOM PRODUCER COMPANY Ltd",
       "premium_pct": 0.1,
-      "n_obs": 359
+      "n_obs": 360
     },
     {
       "auctioneer": "KOKO SPICES PRIVATE LIMITED",
@@ -314,22 +314,22 @@
     {
       "auctioneer": "Spice More Trading Company, Kumily",
       "premium_pct": -0.04,
-      "n_obs": 224
+      "n_obs": 225
     },
     {
       "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
       "premium_pct": -0.05,
-      "n_obs": 321
+      "n_obs": 320
+    },
+    {
+      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
+      "premium_pct": -0.05,
+      "n_obs": 40
     },
     {
       "auctioneer": "Header Systems (India) Limited, Nedumkandam",
       "premium_pct": -0.05,
       "n_obs": 415
-    },
-    {
-      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
-      "premium_pct": -0.06,
-      "n_obs": 41
     },
     {
       "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
@@ -343,7 +343,7 @@
     },
     {
       "auctioneer": "Green Cardamom Trading Company",
-      "premium_pct": -0.08,
+      "premium_pct": -0.07,
       "n_obs": 141
     },
     {
@@ -475,7 +475,7 @@
   "farmer_qa": [
     {
       "question": "When is the best time to sell my harvest?",
-      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.4% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.7% below average.",
+      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.3% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.7% below average.",
       "category": "selling"
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92873/kg are 4.5x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92874/kg are 4.5x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
