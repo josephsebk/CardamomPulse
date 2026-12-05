@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T21:05:31.538052Z",
+  "updated_at": "2026-12-05T20:48:18.435028Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -84,13 +84,13 @@
         "avg_price": 2772.0,
         "max_price": 7070.0,
         "min_price": 1999.0,
-        "total_volume_mt": 28022.0
+        "total_volume_mt": 28116.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-12-04",
-      "total_trading_days": 3236
+      "end": "2026-12-05",
+      "total_trading_days": 3237
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -125,7 +125,7 @@
         "month": 5,
         "month_name": "May",
         "avg_price": 1420.0,
-        "deviation_pct": -11.7
+        "deviation_pct": -11.8
       },
       {
         "month": 6,
@@ -143,7 +143,7 @@
         "month": 8,
         "month_name": "Aug",
         "avg_price": 1722.0,
-        "deviation_pct": 7.1
+        "deviation_pct": 7.0
       },
       {
         "month": 9,
@@ -166,8 +166,8 @@
       {
         "month": 12,
         "month_name": "Dec",
-        "avg_price": 1613.0,
-        "deviation_pct": 0.3
+        "avg_price": 1617.0,
+        "deviation_pct": 0.5
       }
     ],
     "best_months": [
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2783.0,
+      "end_price": 2724.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 106.7
+      "change_pct": 102.3
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 360.0,
+      "last_90d_rain_mm": 358.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 92.96,
-      "monthly_change_pct": -1.65,
+      "current_rate": 92.98,
+      "monthly_change_pct": -1.57,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -258,18 +258,13 @@
     },
     {
       "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
-      "premium_pct": 0.13,
-      "n_obs": 38
+      "premium_pct": 0.14,
+      "n_obs": 39
     },
     {
       "auctioneer": "IDUKKI Dist.TRADITIONAL CARDAMOM PRODUCER COMPANY Ltd",
       "premium_pct": 0.1,
       "n_obs": 359
-    },
-    {
-      "auctioneer": "RNS SPICES",
-      "premium_pct": 0.1,
-      "n_obs": 72
     },
     {
       "auctioneer": "KOKO SPICES PRIVATE LIMITED",
@@ -282,14 +277,19 @@
       "n_obs": 376
     },
     {
+      "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
+      "premium_pct": 0.04,
+      "n_obs": 60
+    },
+    {
+      "auctioneer": "RNS SPICES",
+      "premium_pct": 0.04,
+      "n_obs": 71
+    },
+    {
       "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
       "premium_pct": 0.0,
       "n_obs": 63
-    },
-    {
-      "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
-      "premium_pct": 0.0,
-      "n_obs": 177
     },
     {
       "auctioneer": "STATE TRADING CORPORATION",
@@ -297,14 +297,14 @@
       "n_obs": 124
     },
     {
+      "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
+      "premium_pct": 0.0,
+      "n_obs": 177
+    },
+    {
       "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
       "premium_pct": -0.01,
       "n_obs": 396
-    },
-    {
-      "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
-      "premium_pct": -0.02,
-      "n_obs": 61
     },
     {
       "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
@@ -353,8 +353,8 @@
     },
     {
       "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
-      "premium_pct": -0.61,
-      "n_obs": 372
+      "premium_pct": -0.65,
+      "n_obs": 373
     }
   ],
   "planting_analysis": {
@@ -398,7 +398,7 @@
         "estimated_roi_pct": 452.0
       }
     ],
-    "current_price_to_cost": 4.3,
+    "current_price_to_cost": 4.2,
     "cost_floor_history": [
       {
         "year": 2014,
@@ -475,12 +475,12 @@
   "farmer_qa": [
     {
       "question": "When is the best time to sell my harvest?",
-      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.2% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.7% below average.",
+      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.2% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.8% below average.",
       "category": "selling"
     },
     {
       "question": "Is it a good time to plant new cardamom?",
-      "answer": "Current prices are 4.3x the estimated cost floor \u2014 historically very profitable. However, high prices trigger planting booms. The 2024-25 planting wave will likely flood the market by 2027-28, potentially crashing prices. Consider planting when prices are depressed (1-2x cost) for better long-term returns.",
+      "answer": "Current prices are 4.2x the estimated cost floor \u2014 historically very profitable. However, high prices trigger planting booms. The 2024-25 planting wave will likely flood the market by 2027-28, potentially crashing prices. Consider planting when prices are depressed (1-2x cost) for better long-term returns.",
       "category": "planting"
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92783/kg are 4.3x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92724/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
