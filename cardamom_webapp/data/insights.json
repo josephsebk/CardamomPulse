@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T20:50:24.709576Z",
+  "updated_at": "2026-12-08T02:27:30.585996Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -81,16 +81,16 @@
       },
       {
         "year": 2026,
-        "avg_price": 2772.0,
+        "avg_price": 2771.0,
         "max_price": 7070.0,
         "min_price": 1999.0,
-        "total_volume_mt": 28116.0
+        "total_volume_mt": 28259.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-12-05",
-      "total_trading_days": 3237
+      "end": "2026-12-07",
+      "total_trading_days": 3238
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -113,7 +113,7 @@
         "month": 3,
         "month_name": "Mar",
         "avg_price": 1477.0,
-        "deviation_pct": -8.2
+        "deviation_pct": -8.3
       },
       {
         "month": 4,
@@ -166,8 +166,8 @@
       {
         "month": 12,
         "month_name": "Dec",
-        "avg_price": 1617.0,
-        "deviation_pct": 0.5
+        "avg_price": 1621.0,
+        "deviation_pct": 0.7
       }
     ],
     "best_months": [
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2724.0,
+      "end_price": 2711.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 102.3
+      "change_pct": 101.3
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 355.0,
+      "last_90d_rain_mm": 352.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 92.96,
-      "monthly_change_pct": -1.01,
+      "current_rate": 92.71,
+      "monthly_change_pct": -1.27,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -258,8 +258,8 @@
     },
     {
       "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
-      "premium_pct": 0.14,
-      "n_obs": 39
+      "premium_pct": 0.13,
+      "n_obs": 38
     },
     {
       "auctioneer": "IDUKKI Dist.TRADITIONAL CARDAMOM PRODUCER COMPANY Ltd",
@@ -287,9 +287,9 @@
       "n_obs": 71
     },
     {
-      "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
-      "premium_pct": 0.0,
-      "n_obs": 63
+      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
+      "premium_pct": 0.03,
+      "n_obs": 397
     },
     {
       "auctioneer": "STATE TRADING CORPORATION",
@@ -297,14 +297,14 @@
       "n_obs": 124
     },
     {
+      "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
+      "premium_pct": 0.0,
+      "n_obs": 63
+    },
+    {
       "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
       "premium_pct": 0.0,
       "n_obs": 177
-    },
-    {
-      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
-      "premium_pct": -0.01,
-      "n_obs": 396
     },
     {
       "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
@@ -337,24 +337,24 @@
       "n_obs": 399
     },
     {
-      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
-      "premium_pct": -0.07,
-      "n_obs": 68
-    },
-    {
       "auctioneer": "Green Cardamom Trading Company",
       "premium_pct": -0.07,
       "n_obs": 141
     },
     {
+      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+      "premium_pct": -0.13,
+      "n_obs": 69
+    },
+    {
       "auctioneer": "Cardamom Planters' Association, Santhanpara",
-      "premium_pct": -0.59,
+      "premium_pct": -0.58,
       "n_obs": 340
     },
     {
       "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
-      "premium_pct": -0.65,
-      "n_obs": 373
+      "premium_pct": -0.6,
+      "n_obs": 372
     }
   ],
   "planting_analysis": {
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92724/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92710/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
