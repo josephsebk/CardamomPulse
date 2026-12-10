@@ -46,6 +46,22 @@ def init_db():
         if col not in existing:
             cur.execute(f"ALTER TABLE auction_daily ADD COLUMN {col} REAL")
 
+    # Per-auctioneer rows exactly as scraped. The Spices Board ticker only
+    # shows the latest session, so these cannot be re-fetched later; without
+    # this table only the daily aggregate survived.
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS auction_scraped (
+        date        TEXT NOT NULL,
+        auctioneer  TEXT NOT NULL,
+        lots        REAL,
+        arrived_kg  REAL,
+        sold_kg     REAL,
+        max_price   REAL,
+        avg_price   REAL,
+        scraped_at  TEXT DEFAULT (datetime('now')),
+        PRIMARY KEY (date, auctioneer)
+    )""")
+
     cur.execute("""
     CREATE TABLE IF NOT EXISTS auction_house_effects (
         auctioneer   TEXT PRIMARY KEY,

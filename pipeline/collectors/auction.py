@@ -297,6 +297,30 @@ def aggregate_daily(df: pd.DataFrame, return_house_effects: bool = False):
     return daily
 
 
+def _store_scraped_rows(scraped: pd.DataFrame) -> None:
+    """Keep the per-auctioneer rows as scraped (the ticker cannot be replayed)."""
+    try:
+        rows = [
+            (
+                pd.Timestamp(r["Date"]).strftime("%Y-%m-%d"), str(r["Auctioneer"]),
+                float(r["Lots"]), float(r["Qty_Arrived_Kg"]), float(r["Qty_Sold_Kg"]),
+                float(r["MaxPrice"]), float(r["AvgPrice"]),
+            )
+            for _, r in scraped.iterrows()
+        ]
+        conn = get_conn()
+        conn.executemany(
+            """INSERT OR REPLACE INTO auction_scraped
+               (date, auctioneer, lots, arrived_kg, sold_kg, max_price, avg_price)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            rows,
+        )
+        conn.commit()
+        conn.close()
+    except Exception as e:  # archiving raw rows must never block the daily run
+        log.warning(f"Could not store raw scraped auction rows ({e})")
+
+
 def collect_auction() -> pd.DataFrame:
     """Main entry: load XLS history, merge with fresh scrape, aggregate, upsert."""
     raw = load_xls_fallback()
@@ -304,6 +328,7 @@ def collect_auction() -> pd.DataFrame:
 
     scraped = scrape_auction_page()
     if scraped is not None and len(scraped) > 0:
+        _store_scraped_rows(scraped)
         raw = pd.concat([raw, scraped], ignore_index=True)
         raw = raw.drop_duplicates(subset=["Date", "Auctioneer"], keep="last")
         log.info(f"Merged {len(scraped)} scraped rows with XLS history")
