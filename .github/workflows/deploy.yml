@@ -93,6 +93,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f cardamom_webapp/data/
+          # CSV snapshot of the tables that exist nowhere but the cached DB
+          # (auction days after the XLS, forecast ledger, validation history)
+          if [ -d data/snapshot ]; then git add data/snapshot/; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: pipeline data update $(date -u +%Y-%m-%d) [skip ci]"
             git push
@@ -143,3 +146,10 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # Last, so nothing above is blocked by it: fail the run if the committed
+      # snapshot does not match the DB. A silently stale backup is the failure
+      # this exists to prevent.
+      - name: Verify data snapshot
+        if: "!cancelled() && github.event_name != 'push' && steps.pipeline.outcome == 'success'"
+        run: python -m pipeline.snapshot verify

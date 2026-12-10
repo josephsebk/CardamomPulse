@@ -8,6 +8,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 DB_PATH = DATA_DIR / "cardamom.db"
 MODELS_DIR = DATA_DIR / "models"
+# Git-tracked CSV copy of every table that cannot be re-fetched (see
+# pipeline/snapshot.py). data/cardamom.db itself is gitignored and lives only
+# in the GitHub Actions cache.
+SNAPSHOT_DIR = DATA_DIR / "snapshot"
 EXPORT_DIR = ROOT_DIR / "cardamom_webapp" / "data"
 CSV_DIR = ROOT_DIR  # existing external_*.csv files live at repo root
 

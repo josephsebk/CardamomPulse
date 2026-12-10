@@ -189,6 +189,31 @@ def step_predict(daily, weekly, monthly, models):
     return forecasts
 
 
+def step_restore_snapshot(seed: bool = False):
+    """Merge the git-tracked CSV snapshot into the DB before collecting."""
+    from pipeline.snapshot import restore
+    try:
+        restore()
+    except Exception:
+        # On a seed run the snapshot is the only copy of the history since the
+        # auction XLS ends; continuing would silently rebuild without it.
+        if seed:
+            raise
+        log.exception("Snapshot restore failed; continuing with the cached DB")
+
+
+def step_snapshot():
+    """Write the git-tracked CSV snapshot of irreplaceable tables."""
+    from pipeline.snapshot import export
+    log.info("═══ STEP 6: SNAPSHOT ═══")
+    try:
+        export()
+    except Exception:
+        # Never block publishing forecasts on the backup; the workflow's final
+        # verify step fails the job if the snapshot is stale.
+        log.exception("Snapshot export failed")
+
+
 def step_export():
     """Generate JSON/CSV exports for the web frontend."""
     from pipeline.export import export_json
@@ -203,8 +228,10 @@ def run_pipeline(seed: bool = False, retrain: bool = False, export_only: bool = 
     log.info(f"CardamomPulse Pipeline — {start.strftime('%Y-%m-%d %H:%M:%S')}")
     log.info(f"{'='*60}")
 
-    # Always init DB
+    # Always init DB, then fill in anything the committed snapshot has that
+    # the (cache-restored or freshly created) DB does not
     step_init()
+    step_restore_snapshot(seed=seed)
 
     if export_only:
         step_export()
@@ -240,6 +267,9 @@ def run_pipeline(seed: bool = False, retrain: bool = False, export_only: bool = 
 
     # Export
     step_export()
+
+    # Snapshot irreplaceable tables for the workflow to commit
+    step_snapshot()
 
     elapsed = (datetime.now() - start).seconds
     log.info(f"{'='*60}")
