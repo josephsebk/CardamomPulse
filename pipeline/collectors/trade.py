@@ -2,6 +2,7 @@
 
 import logging
 import os
+import time
 from datetime import date
 import pandas as pd
 import requests
@@ -9,7 +10,10 @@ from pipeline.config import (
     COMTRADE_API_BASE,
     COMTRADE_CARDAMOM_CODES,
     COMTRADE_PREVIEW_BASE,
+    COMTRADE_PREVIEW_MAX_CALLS,
+    COMTRADE_PREVIEW_PAUSE_S,
     CSV_DIR,
+    TRADE_STALE_AFTER_MONTHS,
 )
 from pipeline.db import get_conn
 
@@ -25,8 +29,12 @@ def _period_to_date(period: int | str) -> str:
 
 
 def _recent_periods(after_period: str | None) -> list[str]:
-    """Build list of YYYYMM strings from the month after `after_period` up to current month."""
+    """YYYYMM strings from the month after `after_period` up to LAST month.
+
+    The current month is skipped: no reporter publishes a month before it ends.
+    """
     today = date.today()
+    end_y, end_m = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
     if after_period and len(str(after_period)) == 6:
         y = int(str(after_period)[:4])
         m = int(str(after_period)[4:6]) + 1
@@ -36,7 +44,7 @@ def _recent_periods(after_period: str | None) -> list[str]:
         y, m = today.year - 1, 1
 
     periods = []
-    while (y, m) <= (today.year, today.month):
+    while (y, m) <= (end_y, end_m):
         periods.append(f"{y:04d}{m:02d}")
         m += 1
         if m > 12:
@@ -49,10 +57,15 @@ def _fetch_comtrade_monthly(
     flow_code: str,
     after_period: str | None,
 ) -> pd.DataFrame | None:
-    """Fetch fresh monthly cardamom trade flows from UN Comtrade v1 API.
+    """Fetch monthly cardamom trade flows published after `after_period`.
 
-    Uses the authenticated v1 endpoint when `COMTRADE_API_KEY` is configured,
-    and falls back to the unauthenticated public preview endpoint otherwise.
+    Uses the authenticated v1 endpoint (12 periods per call) when
+    `COMTRADE_API_KEY` is configured. Without a key it uses the public preview
+    endpoint, which accepts a single period per request, so it asks for the
+    oldest few missing months one at a time. Either way it returns whatever it
+    managed to fetch: a rate limit part-way through must not discard the
+    months already received, since the next run continues from the last one.
+
     Aggregates HS 090831 (neither crushed nor ground) + 090832 (crushed/ground)
     per YYYYMM period with world partner (partnerCode=0).
     """
@@ -61,15 +74,21 @@ def _fetch_comtrade_monthly(
         return None
 
     api_key = os.environ.get("COMTRADE_API_KEY", "").strip()
-    base_url = COMTRADE_API_BASE if api_key else COMTRADE_PREVIEW_BASE
     headers = {"User-Agent": "CardamomPulse/3.0"}
     if api_key:
+        base_url = COMTRADE_API_BASE
         headers["Ocp-Apim-Subscription-Key"] = api_key
+        chunks = [periods[i: i + 12] for i in range(0, len(periods), 12)]
+        pause = 0.0
+    else:
+        base_url = COMTRADE_PREVIEW_BASE
+        chunks = [[p] for p in periods[:COMTRADE_PREVIEW_MAX_CALLS]]
+        pause = COMTRADE_PREVIEW_PAUSE_S
 
     rows = []
-    # Chunk periods to stay well inside URL/API limits (max 12 periods per call)
-    for idx in range(0, len(periods), 12):
-        chunk = periods[idx: idx + 12]
+    for n, chunk in enumerate(chunks):
+        if n and pause:
+            time.sleep(pause)
         params = {
             "reporterCode": reporter_code,
             "period": ",".join(chunk),
@@ -82,27 +101,36 @@ def _fetch_comtrade_monthly(
         }
         try:
             resp = requests.get(base_url, params=params, headers=headers, timeout=30)
+            if resp.status_code == 429:
+                # One patient retry, then stop and keep what we have.
+                wait = min(float(resp.headers.get("Retry-After") or 15), 60.0)
+                time.sleep(wait)
+                resp = requests.get(base_url, params=params, headers=headers, timeout=30)
             if resp.status_code in (401, 403, 429):
                 log.warning(
-                    f"UN Comtrade API returned HTTP {resp.status_code} for "
-                    f"reporter={reporter_code}; falling back to CSV baseline"
+                    f"UN Comtrade returned HTTP {resp.status_code} for reporter="
+                    f"{reporter_code} at period {chunk[0]}; keeping "
+                    f"{len({r['period'] for r in rows})} period(s) fetched so far"
                 )
-                return None
+                break
             resp.raise_for_status()
             payload = resp.json()
-            for item in payload.get("data", []):
-                period = str(item.get("period", "")).strip()
-                if len(period) != 6 or not period.isdigit():
-                    continue
-                rows.append({
-                    "period": period,
-                    "value_usd": float(item.get("primaryValue") or 0.0),
-                    "qty_kg": float(item.get("qty") or 0.0),
-                    "netWgt_kg": float(item.get("netWgt") or 0.0),
-                })
         except Exception as e:
-            log.warning(f"UN Comtrade fetch failed (reporter={reporter_code}): {e}")
-            return None
+            log.warning(
+                f"UN Comtrade fetch failed (reporter={reporter_code}, period "
+                f"{chunk[0]}): {e}; keeping what was fetched so far"
+            )
+            break
+        for item in payload.get("data", []):
+            period = str(item.get("period", "")).strip()
+            if len(period) != 6 or not period.isdigit():
+                continue
+            rows.append({
+                "period": period,
+                "value_usd": float(item.get("primaryValue") or 0.0),
+                "qty_kg": float(item.get("qty") or 0.0),
+                "netWgt_kg": float(item.get("netWgt") or 0.0),
+            })
 
     if not rows:
         return None
@@ -121,14 +149,46 @@ def _fetch_comtrade_monthly(
     return fetched
 
 
-def collect_guatemala_exports() -> pd.DataFrame:
-    """Load Guatemala export CSV baseline, refresh via UN Comtrade v1 API, store in DB."""
-    path = CSV_DIR / "external_guatemala_monthly_exports.csv"
-    df = pd.read_csv(str(path)) if path.exists() else pd.DataFrame(
-        columns=["period", "value_usd", "qty_kg", "netWgt_kg"]
-    )
+def _load_trade_baseline(csv_name: str, table: str) -> pd.DataFrame:
+    """CSV baseline plus any later months already stored in the DB.
+
+    Months fetched on earlier runs live only in the DB; starting from the CSV
+    alone re-requested them every night and lost them if that request failed.
+    """
+    cols = ["period", "value_usd", "qty_kg", "netWgt_kg"]
+    path = CSV_DIR / csv_name
+    df = pd.read_csv(str(path)) if path.exists() else pd.DataFrame(columns=cols)
     if not df.empty:
         df["period"] = df["period"].astype(int).astype(str)
+    try:
+        conn = get_conn()
+        db = pd.read_sql(
+            f"SELECT period, value_usd, qty_kg, net_wgt_kg AS netWgt_kg FROM {table}", conn
+        )
+        conn.close()
+    except Exception:
+        db = pd.DataFrame(columns=cols)
+    if not db.empty:
+        db["period"] = db["period"].astype(str)
+        latest_csv = df["period"].max() if not df.empty else ""
+        df = pd.concat([df, db[db["period"] > latest_csv]], ignore_index=True)
+    return df[cols].sort_values("period").reset_index(drop=True)
+
+
+def _warn_if_stale(name: str, latest_period: str) -> None:
+    """Make stale trade data loud: its features are carried forward, not observed."""
+    today = date.today()
+    age = (today.year - int(latest_period[:4])) * 12 + (today.month - int(latest_period[4:6]))
+    if age > TRADE_STALE_AFTER_MONTHS.get(name, 6):
+        log.error(
+            f"{name} trade data is {age} months old (latest {latest_period}); "
+            "trade features are stale. Check the UN Comtrade fetch above."
+        )
+
+
+def collect_guatemala_exports() -> pd.DataFrame:
+    """Load Guatemala export CSV baseline, refresh via UN Comtrade v1 API, store in DB."""
+    df = _load_trade_baseline("external_guatemala_monthly_exports.csv", "trade_guatemala")
 
     latest_period = df["period"].max() if not df.empty else None
     fresh = _fetch_comtrade_monthly(reporter_code="320", flow_code="X", after_period=latest_period)
@@ -141,8 +201,10 @@ def collect_guatemala_exports() -> pd.DataFrame:
         return pd.DataFrame()
 
     df["date"] = df["period"].apply(_period_to_date)
+    # Net weight is always in kg and present for every month; the qty field is
+    # empty for 36 months and partial for others (202606: 41,568 vs 2,053,106).
     df["qty_best"] = df.apply(
-        lambda r: r["netWgt_kg"] if (pd.isna(r["qty_kg"]) or r["qty_kg"] == 0) else r["qty_kg"],
+        lambda r: r["netWgt_kg"] if (pd.notna(r["netWgt_kg"]) and r["netWgt_kg"] > 0) else r["qty_kg"],
         axis=1,
     )
 
@@ -165,17 +227,13 @@ def collect_guatemala_exports() -> pd.DataFrame:
     result.columns = ["date", "gt_qty_kg", "gt_value_usd"]
     result = result.sort_values("date").reset_index(drop=True)
     log.info(f"Loaded {len(result)} Guatemala export rows (latest {df['period'].max()})")
+    _warn_if_stale("Guatemala", str(df["period"].max()))
     return result
 
 
 def collect_saudi_imports() -> pd.DataFrame:
     """Load Saudi import CSV baseline, refresh via UN Comtrade v1 API, store in DB."""
-    path = CSV_DIR / "external_saudi_monthly_imports.csv"
-    df = pd.read_csv(str(path)) if path.exists() else pd.DataFrame(
-        columns=["period", "value_usd", "qty_kg", "netWgt_kg"]
-    )
-    if not df.empty:
-        df["period"] = df["period"].astype(int).astype(str)
+    df = _load_trade_baseline("external_saudi_monthly_imports.csv", "trade_saudi")
 
     latest_period = df["period"].max() if not df.empty else None
     fresh = _fetch_comtrade_monthly(reporter_code="682", flow_code="M", after_period=latest_period)
@@ -208,6 +266,7 @@ def collect_saudi_imports() -> pd.DataFrame:
     result.columns = ["date", "sa_qty_kg", "sa_value_usd"]
     result = result.sort_values("date").reset_index(drop=True)
     log.info(f"Loaded {len(result)} Saudi import rows (latest {df['period'].max()})")
+    _warn_if_stale("Saudi", str(df["period"].max()))
     return result
 
 

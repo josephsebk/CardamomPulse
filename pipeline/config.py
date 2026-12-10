@@ -30,6 +30,16 @@ ENSO_ONI_URL = (
 COMTRADE_API_BASE = "https://comtradeapi.un.org/data/v1/get/C/M/HS"
 COMTRADE_PREVIEW_BASE = "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
 COMTRADE_CARDAMOM_CODES = "090831,090832"
+# The keyless preview endpoint accepts ONE period per request ("Maximum number
+# of periods for preview is 1") and rate-limits aggressively, so without a key
+# the collector asks for a few of the oldest missing months per run, spaced
+# out, and keeps whatever it gets. With COMTRADE_API_KEY it sends 12 at a time.
+COMTRADE_PREVIEW_MAX_CALLS = 8
+COMTRADE_PREVIEW_PAUSE_S = 2.0
+# Log an error when the newest trade month on hand is older than this: the
+# features built from it are being carried forward, not observed. Set just
+# beyond each reporter's normal lag so it fires on a broken fetch, not nightly.
+TRADE_STALE_AFTER_MONTHS = {"Guatemala": 6, "Saudi": 12}
 
 # Yahoo Finance tickers (fetched via requests, no yfinance needed)
 YF_TICKERS = {
@@ -49,7 +59,13 @@ HOUSE_EFFECT_SHRINKAGE_N = 20.0
 HOUSE_EFFECT_HALFLIFE_DAYS = 180.0
 
 # Realistic reporting delays so historical CV matches live data availability
-COMTRADE_PUBLICATION_LAG_DAYS = 60
+# Measured from Comtrade's own release dates for 2024-26 months (period end
+# to first release): Guatemala median 86 days (recent months 53-70), Saudi
+# Arabia median 166 and 80th percentile 250 (it publishes in irregular
+# batches, e.g. Nov 2025-Apr 2026 all on 2026-07-30). A lag shorter than
+# reality lets the backtest see trade data the live model would not have.
+COMTRADE_PUBLICATION_LAG_DAYS = 90
+COMTRADE_SAUDI_PUBLICATION_LAG_DAYS = 240
 ENSO_PUBLICATION_LAG_DAYS = 45
 
 # ── Walk-forward CV config ────────────────────────────────────────────────
