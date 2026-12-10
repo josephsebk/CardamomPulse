@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T07:28:51.073799Z",
+  "updated_at": "2026-12-10T11:06:27.664907Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -81,16 +81,16 @@
       },
       {
         "year": 2026,
-        "avg_price": 2770.0,
+        "avg_price": 2760.0,
         "max_price": 7070.0,
-        "min_price": 1999.0,
-        "total_volume_mt": 28479.0
+        "min_price": 2123.0,
+        "total_volume_mt": 33650.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-12-09",
-      "total_trading_days": 3240
+      "end": "2026-12-10",
+      "total_trading_days": 3278
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -101,79 +101,79 @@
         "month": 1,
         "month_name": "Jan",
         "avg_price": 1733.0,
-        "deviation_pct": 7.7
+        "deviation_pct": 6.8
       },
       {
         "month": 2,
         "month_name": "Feb",
-        "avg_price": 1614.0,
-        "deviation_pct": 0.3
+        "avg_price": 1652.0,
+        "deviation_pct": 1.8
       },
       {
         "month": 3,
         "month_name": "Mar",
-        "avg_price": 1477.0,
-        "deviation_pct": -8.3
+        "avg_price": 1483.0,
+        "deviation_pct": -8.6
       },
       {
         "month": 4,
         "month_name": "Apr",
-        "avg_price": 1465.0,
-        "deviation_pct": -9.0
+        "avg_price": 1470.0,
+        "deviation_pct": -9.4
       },
       {
         "month": 5,
         "month_name": "May",
-        "avg_price": 1420.0,
-        "deviation_pct": -11.8
+        "avg_price": 1429.0,
+        "deviation_pct": -12.0
       },
       {
         "month": 6,
         "month_name": "Jun",
-        "avg_price": 1503.0,
-        "deviation_pct": -6.7
+        "avg_price": 1518.0,
+        "deviation_pct": -6.4
       },
       {
         "month": 7,
         "month_name": "Jul",
-        "avg_price": 1638.0,
-        "deviation_pct": 1.8
+        "avg_price": 1647.0,
+        "deviation_pct": 1.5
       },
       {
         "month": 8,
         "month_name": "Aug",
-        "avg_price": 1722.0,
-        "deviation_pct": 7.0
+        "avg_price": 1735.0,
+        "deviation_pct": 6.9
       },
       {
         "month": 9,
         "month_name": "Sep",
-        "avg_price": 1822.0,
-        "deviation_pct": 13.2
+        "avg_price": 1827.0,
+        "deviation_pct": 12.6
       },
       {
         "month": 10,
         "month_name": "Oct",
-        "avg_price": 1606.0,
-        "deviation_pct": -0.3
+        "avg_price": 1630.0,
+        "deviation_pct": 0.5
       },
       {
         "month": 11,
         "month_name": "Nov",
-        "avg_price": 1648.0,
-        "deviation_pct": 2.3
+        "avg_price": 1664.0,
+        "deviation_pct": 2.6
       },
       {
         "month": 12,
         "month_name": "Dec",
-        "avg_price": 1628.0,
-        "deviation_pct": 1.1
+        "avg_price": 1637.0,
+        "deviation_pct": 0.9
       }
     ],
     "best_months": [
       "Sep",
-      "Jan",
-      "Aug"
+      "Aug",
+      "Jan"
     ],
     "worst_months": [
       "Mar",
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2694.0,
+      "end_price": 2709.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 100.1
+      "change_pct": 101.2
     }
   ],
   "drivers": {
@@ -235,9 +235,9 @@
       "impact_note": "La Nina (excess rain) leads to crop damage and HIGHER prices with ~12 month lag. El Nino (drier) tends to be manageable with LOWER prices."
     },
     "guatemala_supply": {
-      "recent_12m_qty_mt": 15087.0,
-      "yoy_change_pct": -51.5,
-      "latest_period": "202509",
+      "recent_12m_qty_mt": 20351.0,
+      "yoy_change_pct": 42.0,
+      "latest_period": "202608",
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
@@ -245,26 +245,51 @@
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 92.72,
-      "monthly_change_pct": -1.28,
+      "current_rate": 92.68,
+      "monthly_change_pct": -1.33,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
   "auction_house_premiums": [
     {
-      "auctioneer": "Mas Enterprises, Vandanmettu",
-      "premium_pct": 0.23,
-      "n_obs": 392
+      "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
+      "premium_pct": 0.57,
+      "n_obs": 69
     },
     {
-      "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
-      "premium_pct": 0.12,
-      "n_obs": 38
+      "auctioneer": "Mas Enterprises, Vandanmettu",
+      "premium_pct": 0.44,
+      "n_obs": 422
+    },
+    {
+      "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
+      "premium_pct": 0.3,
+      "n_obs": 421
+    },
+    {
+      "auctioneer": "RNS SPICES",
+      "premium_pct": 0.3,
+      "n_obs": 102
+    },
+    {
+      "auctioneer": "The Kerala Cardamom Processing and Marketing Company Limited, Thekkady",
+      "premium_pct": 0.29,
+      "n_obs": 407
     },
     {
       "auctioneer": "IDUKKI Dist.TRADITIONAL CARDAMOM PRODUCER COMPANY Ltd",
-      "premium_pct": 0.11,
-      "n_obs": 360
+      "premium_pct": 0.27,
+      "n_obs": 391
+    },
+    {
+      "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
+      "premium_pct": 0.14,
+      "n_obs": 351
+    },
+    {
+      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
+      "premium_pct": 0.07,
+      "n_obs": 426
     },
     {
       "auctioneer": "KOKO SPICES PRIVATE LIMITED",
@@ -272,19 +297,9 @@
       "n_obs": 27
     },
     {
-      "auctioneer": "The Kerala Cardamom Processing and Marketing Company Limited, Thekkady",
-      "premium_pct": 0.04,
-      "n_obs": 376
-    },
-    {
-      "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
-      "premium_pct": 0.04,
-      "n_obs": 60
-    },
-    {
-      "auctioneer": "RNS SPICES",
-      "premium_pct": 0.04,
-      "n_obs": 71
+      "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
+      "premium_pct": 0.0,
+      "n_obs": 177
     },
     {
       "auctioneer": "The Cardamom Processing & Marketing Co-Operative Society Ltd, Kumily",
@@ -297,64 +312,49 @@
       "n_obs": 124
     },
     {
-      "auctioneer": "VANDANMEDU GREEN GOLD CARDAMOM PRODUCER CoLtd",
-      "premium_pct": 0.0,
-      "n_obs": 177
-    },
-    {
-      "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
-      "premium_pct": -0.01,
-      "n_obs": 396
-    },
-    {
-      "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
-      "premium_pct": -0.03,
-      "n_obs": 393
-    },
-    {
-      "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
-      "premium_pct": -0.05,
-      "n_obs": 320
-    },
-    {
-      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
-      "premium_pct": -0.05,
-      "n_obs": 40
-    },
-    {
-      "auctioneer": "Header Systems (India) Limited, Nedumkandam",
-      "premium_pct": -0.05,
-      "n_obs": 415
-    },
-    {
-      "auctioneer": "Spice More Trading Company, Kumily",
-      "premium_pct": -0.06,
-      "n_obs": 225
-    },
-    {
-      "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
-      "premium_pct": -0.07,
-      "n_obs": 399
-    },
-    {
-      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
-      "premium_pct": -0.07,
-      "n_obs": 68
-    },
-    {
       "auctioneer": "Green Cardamom Trading Company",
       "premium_pct": -0.07,
       "n_obs": 141
     },
     {
+      "auctioneer": "Spice More Trading Company, Kumily",
+      "premium_pct": -0.15,
+      "n_obs": 255
+    },
+    {
+      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+      "premium_pct": -0.15,
+      "n_obs": 99
+    },
+    {
+      "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
+      "premium_pct": -0.33,
+      "n_obs": 91
+    },
+    {
+      "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
+      "premium_pct": -0.34,
+      "n_obs": 430
+    },
+    {
+      "auctioneer": "Header Systems (India) Limited, Nedumkandam",
+      "premium_pct": -0.38,
+      "n_obs": 445
+    },
+    {
+      "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
+      "premium_pct": -0.52,
+      "n_obs": 72
+    },
+    {
       "auctioneer": "Cardamom Planters' Association, Santhanpara",
-      "premium_pct": -0.58,
-      "n_obs": 340
+      "premium_pct": -1.39,
+      "n_obs": 367
     },
     {
       "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
-      "premium_pct": -0.6,
-      "n_obs": 372
+      "premium_pct": -1.96,
+      "n_obs": 403
     }
   ],
   "planting_analysis": {
@@ -362,20 +362,20 @@
       {
         "planting_year": 2022,
         "harvest_window": "2025-2029",
-        "avg_harvest_price": 2670.0,
-        "estimated_roi_pct": 445.0
+        "avg_harvest_price": 2665.0,
+        "estimated_roi_pct": 444.0
       },
       {
         "planting_year": 2021,
         "harvest_window": "2024-2028",
-        "avg_harvest_price": 2487.0,
-        "estimated_roi_pct": 441.0
+        "avg_harvest_price": 2484.0,
+        "estimated_roi_pct": 440.0
       },
       {
         "planting_year": 2020,
         "harvest_window": "2023-2027",
-        "avg_harvest_price": 2227.0,
-        "estimated_roi_pct": 418.0
+        "avg_harvest_price": 2224.0,
+        "estimated_roi_pct": 417.0
       }
     ],
     "worst_years": [
@@ -475,7 +475,7 @@
   "farmer_qa": [
     {
       "question": "When is the best time to sell my harvest?",
-      "answer": "Historically, Sep-Jan and Aug fetch the highest prices (+13.2% above annual average). Avoid selling in Mar-Apr when prices typically dip -11.8% below average.",
+      "answer": "Historically, Sep-Aug and Jan fetch the highest prices (+12.6% above annual average). Avoid selling in Mar-Apr when prices typically dip -12.0% below average.",
       "category": "selling"
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92693/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92708/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
