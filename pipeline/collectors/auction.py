@@ -7,11 +7,26 @@ v3.0 additions:
   (`adj_price`, `house_effect_log`) that strips out weekday auctioneer rotation
   noise (~4% permanent spread across auction houses) without any lookahead.
 - Persists latest causal house premium hierarchy into `auction_house_effects`.
+
+Sources, merged per (date, auctioneer) with later ones winning:
+  1. `Small Cardamom Auction Prices.xls`  — frozen history to 2026-02-06
+  2. `external_auction_archive_2026.csv`  — Spices Board archive rows from
+     2026-02-06, backfilled once (the XLS's last day lacked its second auction)
+  3. `auction_scraped` table              — rows collected by earlier runs
+  4. tonight's scrape: the archive's most recent pages, and the home-page
+     ticker as a fallback
+
+Until 2026-12 only the ticker was scraped. It shows the latest session's
+auctions as they post, so a late or early run lost whole days (37 of 250
+between February and December) or caught one of a day's two auctions (9
+days). The archive lists every auction, so re-reading its recent pages each
+night repairs both.
 """
 
 import logging
 import math
 import re
+import time
 import numpy as np
 import pandas as pd
 import requests
@@ -26,6 +41,17 @@ from pipeline.db import get_conn
 log = logging.getLogger(__name__)
 
 SPICES_BOARD_URL = "https://www.indianspices.com/marketing/auction/small-cardamom.html"
+# Paginated newest-first, 10 auctions (about 5 trading days) per page.
+SPICES_BOARD_ARCHIVE_URL = (
+    "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html"
+)
+ARCHIVE_PAGES_PER_RUN = 3
+ARCHIVE_SUPPLEMENT_CSV = "external_auction_archive_2026.csv"
+_UA = {"User-Agent": "Mozilla/5.0 (compatible; CardamomPulse/3.0; price-research)"}
+
+_TR_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
+_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S | re.I)
+_ARCHIVE_DATE_RE = re.compile(r"^\d{2}-[A-Za-z]{3}-\d{4}$")
 
 _TICKER_RE = re.compile(
     r"Spice:\s*Small Cardamom[^,]*,\s*"
@@ -110,6 +136,114 @@ def scrape_auction_page() -> pd.DataFrame | None:
     except Exception as e:
         log.warning(f"Spices Board scrape failed: {e}")
         return None
+
+
+def _archive_number(text: str) -> float:
+    """Parse a numeric archive cell, repairing the typos the source contains
+    ("3666..00", "3169.59.00", "4111 .00")."""
+    v = re.sub(r"\s+", "", text)
+    v = re.sub(r"\.{2,}", ".", v)
+    parts = v.split(".")
+    if len(parts) > 2:
+        v = parts[0] + "." + parts[1]
+    if not re.fullmatch(r"\d+(\.\d+)?", v):
+        raise ValueError(f"unparseable number {text!r}")
+    return float(v)
+
+
+def parse_archive_html(html: str) -> pd.DataFrame:
+    """Extract auction rows from one page of the Spices Board price archive.
+
+    Rows are: Sno | Date | Auctioneer | Lots | Arrived | Sold | Max | Min | Avg.
+    Parsed cell by cell, because a typo in one number must not swallow the
+    neighbouring row; a row that still cannot be parsed is skipped with a warning.
+    """
+    rows = []
+    for tr in _TR_RE.findall(html):
+        cells = [
+            re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+            for c in _TD_RE.findall(tr)
+        ]
+        if len(cells) != 9 or not cells[0].isdigit() or not _ARCHIVE_DATE_RE.match(cells[1]):
+            continue
+        try:
+            rows.append({
+                "Date": pd.to_datetime(cells[1], format="%d-%b-%Y"),
+                "Auctioneer": cells[2],
+                "Lots": _archive_number(cells[3]),
+                "Qty_Arrived_Kg": _archive_number(cells[4]),
+                "Qty_Sold_Kg": _archive_number(cells[5]),
+                "MaxPrice": _archive_number(cells[6]),
+                "AvgPrice": _archive_number(cells[8]),
+            })
+        except ValueError as e:
+            log.warning(f"Skipping archive row {cells[1]} {cells[2]!r}: {e}")
+    return pd.DataFrame(rows)
+
+
+def scrape_auction_archive(pages: int = ARCHIVE_PAGES_PER_RUN) -> pd.DataFrame | None:
+    """Fetch the most recent pages of the Spices Board auction archive.
+
+    Returns the rows from the pages that loaded, or None if none did.
+    """
+    frames = []
+    for page in range(1, pages + 1):
+        df = None
+        for attempt in (1, 2, 3):  # the site resets connections intermittently
+            try:
+                resp = requests.get(
+                    SPICES_BOARD_ARCHIVE_URL, params={"page": page}, timeout=90, headers=_UA,
+                )
+                resp.raise_for_status()
+                df = parse_archive_html(resp.text)
+                break
+            except Exception as e:
+                log.warning(f"Spices Board archive page {page} attempt {attempt} failed: {e}")
+                time.sleep(4 * attempt)
+        if df is None:
+            break
+        if df.empty:
+            log.warning(f"Spices Board archive page {page} had no auction rows")
+            break
+        frames.append(df)
+    if not frames:
+        return None
+    out = pd.concat(frames, ignore_index=True)
+    log.info(
+        f"Scraped {len(out)} auction rows from the Spices Board archive "
+        f"({out['Date'].min():%Y-%m-%d}..{out['Date'].max():%Y-%m-%d})"
+    )
+    return out
+
+
+def load_archive_supplement() -> pd.DataFrame:
+    """Per-auctioneer archive rows backfilled for the period after the XLS."""
+    path = CSV_DIR / ARCHIVE_SUPPLEMENT_CSV
+    if not path.exists():
+        return pd.DataFrame()
+    df = pd.read_csv(str(path))
+    df["Date"] = pd.to_datetime(df["Date"])
+    return df[["Date", "Auctioneer", "Lots", "Qty_Arrived_Kg", "Qty_Sold_Kg", "MaxPrice", "AvgPrice"]]
+
+
+def _load_scraped_rows() -> pd.DataFrame:
+    """Rows collected by earlier runs (see `auction_scraped` in db.py)."""
+    try:
+        conn = get_conn()
+        df = pd.read_sql(
+            """SELECT date AS Date, auctioneer AS Auctioneer, lots AS Lots,
+                      arrived_kg AS Qty_Arrived_Kg, sold_kg AS Qty_Sold_Kg,
+                      max_price AS MaxPrice, avg_price AS AvgPrice
+               FROM auction_scraped ORDER BY date""",
+            conn,
+        )
+        conn.close()
+    except Exception as e:
+        log.warning(f"Could not read stored scraped auction rows ({e})")
+        return pd.DataFrame()
+    if not df.empty:
+        df["Date"] = pd.to_datetime(df["Date"])
+    return df
 
 
 def load_xls_fallback() -> pd.DataFrame:
@@ -322,16 +456,35 @@ def _store_scraped_rows(scraped: pd.DataFrame) -> None:
 
 
 def collect_auction() -> pd.DataFrame:
-    """Main entry: load XLS history, merge with fresh scrape, aggregate, upsert."""
+    """Merge every auction source, aggregate to daily, upsert."""
     raw = load_xls_fallback()
     log.info(f"Loaded XLS fallback: {len(raw)} rows")
 
-    scraped = scrape_auction_page()
-    if scraped is not None and len(scraped) > 0:
-        _store_scraped_rows(scraped)
-        raw = pd.concat([raw, scraped], ignore_index=True)
-        raw = raw.drop_duplicates(subset=["Date", "Auctioneer"], keep="last")
-        log.info(f"Merged {len(scraped)} scraped rows with XLS history")
+    supplement = load_archive_supplement()
+    if not supplement.empty:
+        log.info(f"Loaded archive supplement: {len(supplement)} rows")
+
+    # Tonight's rows: the archive's recent pages cover the last ~15 trading
+    # days in full; the ticker is kept as a fallback for the newest session.
+    fresh = [
+        df for df in (scrape_auction_page(), scrape_auction_archive())
+        if df is not None and len(df) > 0
+    ]
+    if fresh:
+        _store_scraped_rows(pd.concat(fresh, ignore_index=True))
+    else:
+        log.error(
+            "No auction rows scraped tonight (ticker and archive both failed); "
+            "the newest auction day may be missing until a later run"
+        )
+
+    # Later sources win on the same (date, auctioneer).
+    parts = [raw, supplement, _load_scraped_rows()] + fresh
+    raw = pd.concat([p for p in parts if len(p) > 0], ignore_index=True)
+    raw["Date"] = pd.to_datetime(raw["Date"])
+    raw["_key"] = raw["Auctioneer"].map(_normalize_auctioneer)
+    raw = raw.drop_duplicates(subset=["Date", "_key"], keep="last").drop(columns="_key")
+    log.info(f"Auction rows after merging sources: {len(raw)} (latest {raw['Date'].max():%Y-%m-%d})")
 
     daily, house_summary = aggregate_daily(raw, return_house_effects=True)
 
