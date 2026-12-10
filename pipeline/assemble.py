@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from pipeline.config import (
     COMTRADE_PUBLICATION_LAG_DAYS,
+    COMTRADE_SAUDI_PUBLICATION_LAG_DAYS,
     ENSO_PUBLICATION_LAG_DAYS,
 )
 from pipeline.db import get_conn, read_table
@@ -42,7 +43,9 @@ def _prepare_monthly_trade(
     # Reindex to a regular monthly grid so rolling(3) and pct_change(12) are exact calendar months
     t = t.set_index("period_date").asfreq("ME")
     if qty_col == "best":
-        qty = t["qty_kg"].where(t["qty_kg"].notna() & (t["qty_kg"] > 0), t["net_wgt_kg"])
+        # Prefer net weight (always kg, never missing); Comtrade's qty field is
+        # empty or partial for some months and would fake a collapse in volume.
+        qty = t["net_wgt_kg"].where(t["net_wgt_kg"].notna() & (t["net_wgt_kg"] > 0), t["qty_kg"])
     else:
         qty = t[qty_col]
     qty = pd.to_numeric(qty, errors="coerce")
@@ -52,7 +55,10 @@ def _prepare_monthly_trade(
     out = pd.DataFrame(index=t.index)
     out[f"{prefix}_qty_kg"] = qty
     out[f"{prefix}_value_usd"] = val
-    out[f"{prefix}_qty_3m"] = qty_mt.rolling(3, min_periods=1).sum()
+    # mean * 3, not sum: Comtrade occasionally has no rows for a month (Guatemala
+    # 2025-12 has totals but no HS 0908 detail), and a plain sum over the two
+    # months present would read as a one-third collapse in exports.
+    out[f"{prefix}_qty_3m"] = qty_mt.rolling(3, min_periods=1).mean() * 3.0
     out[f"{prefix}_qty_yoy"] = (qty_mt / qty_mt.shift(12).clip(lower=1e-3) - 1.0) * 100.0
     out[f"{prefix}_qty_yoy"] = out[f"{prefix}_qty_yoy"].clip(-95.0, 300.0)
     if prefix == "gt":
@@ -148,14 +154,17 @@ def build_daily_df() -> pd.DataFrame:
         festivals["date"] = pd.to_datetime(festivals["date"])
         df = pd.merge(df, festivals, on="date", how="left")
 
-    # Trade data (native monthly indicators + 60-day reporting lag)
+    # Trade data (native monthly indicators + per-reporter publication lag)
     guatemala = read_table("trade_guatemala", conn)
     gt_monthly = _prepare_monthly_trade(guatemala, qty_col="best", prefix="gt")
     if not gt_monthly.empty:
         df = pd.merge_asof(df.sort_values("date"), gt_monthly, on="date", direction="backward")
 
     saudi = read_table("trade_saudi", conn)
-    sa_monthly = _prepare_monthly_trade(saudi, qty_col="net_wgt_kg", prefix="sa")
+    sa_monthly = _prepare_monthly_trade(
+        saudi, qty_col="net_wgt_kg", prefix="sa",
+        lag_days=COMTRADE_SAUDI_PUBLICATION_LAG_DAYS,
+    )
     if not sa_monthly.empty:
         df = pd.merge_asof(df.sort_values("date"), sa_monthly, on="date", direction="backward")
 
