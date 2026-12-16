@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:04:21.188276Z",
+  "updated_at": "2026-12-16T21:20:02.742598Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -81,16 +81,16 @@
       },
       {
         "year": 2026,
-        "avg_price": 2758.0,
+        "avg_price": 2757.0,
         "max_price": 7070.0,
         "min_price": 2123.0,
-        "total_volume_mt": 34118.0
+        "total_volume_mt": 34223.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-12-15",
-      "total_trading_days": 3282
+      "end": "2026-12-16",
+      "total_trading_days": 3283
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -107,7 +107,7 @@
         "month": 2,
         "month_name": "Feb",
         "avg_price": 1652.0,
-        "deviation_pct": 1.8
+        "deviation_pct": 1.7
       },
       {
         "month": 3,
@@ -143,7 +143,7 @@
         "month": 8,
         "month_name": "Aug",
         "avg_price": 1735.0,
-        "deviation_pct": 6.9
+        "deviation_pct": 6.8
       },
       {
         "month": 9,
@@ -166,8 +166,8 @@
       {
         "month": 12,
         "month_name": "Dec",
-        "avg_price": 1650.0,
-        "deviation_pct": 1.6
+        "avg_price": 1653.0,
+        "deviation_pct": 1.8
       }
     ],
     "best_months": [
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2551.0,
+      "end_price": 2547.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 89.5
+      "change_pct": 89.2
     }
   ],
   "drivers": {
@@ -245,8 +245,8 @@
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 91.98,
-      "monthly_change_pct": -2.11,
+      "current_rate": 92.09,
+      "monthly_change_pct": -1.99,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -289,7 +289,7 @@
     {
       "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
       "premium_pct": 0.07,
-      "n_obs": 426
+      "n_obs": 427
     },
     {
       "auctioneer": "KOKO SPICES PRIVATE LIMITED",
@@ -317,14 +317,14 @@
       "n_obs": 141
     },
     {
+      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+      "premium_pct": -0.14,
+      "n_obs": 100
+    },
+    {
       "auctioneer": "Spice More Trading Company, Kumily",
       "premium_pct": -0.15,
       "n_obs": 255
-    },
-    {
-      "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
-      "premium_pct": -0.15,
-      "n_obs": 99
     },
     {
       "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
@@ -353,7 +353,7 @@
     },
     {
       "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
-      "premium_pct": -1.97,
+      "premium_pct": -1.96,
       "n_obs": 404
     }
   ],
@@ -374,7 +374,7 @@
       {
         "planting_year": 2020,
         "harvest_window": "2023-2027",
-        "avg_harvest_price": 2224.0,
+        "avg_harvest_price": 2223.0,
         "estimated_roi_pct": 417.0
       }
     ],
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92551/kg are 4.0x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92547/kg are 4.0x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
