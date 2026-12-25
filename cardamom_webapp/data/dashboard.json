@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T19:07:39.579581Z",
+  "updated_at": "2026-12-25T18:56:28.370590Z",
   "spot_price": {
     "date": "2026-12-24",
     "avg_price": 2684.509385345041,
@@ -85,10 +85,10 @@
     {
       "horizon_days": 90,
       "target_date": "2027-03-24",
-      "predicted_price": 2820.5,
+      "predicted_price": 2818.5,
       "model_version": "v3.0",
-      "lower_bound": 2402.8,
-      "upper_bound": 3386.4
+      "lower_bound": 2401.1,
+      "upper_bound": 3383.9
     }
   ],
   "regime": {
