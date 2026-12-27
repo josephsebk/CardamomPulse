@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T17:48:41.015526Z",
+  "updated_at": "2026-12-27T18:13:10.144977Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -246,7 +246,7 @@
     },
     "exchange_rate": {
       "current_rate": 92.93,
-      "monthly_change_pct": 0.52,
+      "monthly_change_pct": -0.06,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T17:48:41.015526Z",
+  "updated_at": "2026-12-27T18:13:10.144977Z",
   "model_version": "v3.0",
   "total_predictions": 2090,
   "window": 30,
@@ -183,49 +183,49 @@
   },
   "aci_state": {
     "1": {
-      "alpha_t": 0.196,
-      "n_updates": 4,
-      "empirical_coverage": 0.7826
+      "alpha_t": 0.2,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "2": {
-      "alpha_t": 0.16,
-      "n_updates": 5,
-      "empirical_coverage": 0.7826
+      "alpha_t": 0.2,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "3": {
-      "alpha_t": 0.18,
-      "n_updates": 5,
-      "empirical_coverage": 0.6957
+      "alpha_t": 0.24,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "4": {
-      "alpha_t": 0.18,
-      "n_updates": 5,
-      "empirical_coverage": 0.6522
+      "alpha_t": 0.22,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "5": {
-      "alpha_t": 0.196,
-      "n_updates": 4,
-      "empirical_coverage": 0.8261
+      "alpha_t": 0.2,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "6": {
-      "alpha_t": 0.2,
-      "n_updates": 5,
-      "empirical_coverage": 0.5833
+      "alpha_t": 0.18,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "7": {
-      "alpha_t": 0.184,
-      "n_updates": 6,
-      "empirical_coverage": 0.75
+      "alpha_t": 0.18,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "14": {
-      "alpha_t": 0.164,
-      "n_updates": 8,
-      "empirical_coverage": 0.68
+      "alpha_t": 0.172,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "28": {
-      "alpha_t": 0.256,
-      "n_updates": 4,
-      "empirical_coverage": 0.7391
+      "alpha_t": 0.26,
+      "n_updates": 0,
+      "empirical_coverage": null
     },
     "90": {
       "alpha_t": 0.256,
