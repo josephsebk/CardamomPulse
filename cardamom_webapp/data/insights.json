@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:31:50.479827Z",
+  "updated_at": "2026-12-31T20:05:05.225681Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -81,16 +81,16 @@
       },
       {
         "year": 2026,
-        "avg_price": 2757.0,
+        "avg_price": 2758.0,
         "max_price": 7070.0,
         "min_price": 2123.0,
-        "total_volume_mt": 34961.0
+        "total_volume_mt": 35087.0
       }
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2026-12-30",
-      "total_trading_days": 3291
+      "end": "2026-12-31",
+      "total_trading_days": 3292
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -107,19 +107,19 @@
         "month": 2,
         "month_name": "Feb",
         "avg_price": 1652.0,
-        "deviation_pct": 1.6
+        "deviation_pct": 1.5
       },
       {
         "month": 3,
         "month_name": "Mar",
         "avg_price": 1483.0,
-        "deviation_pct": -8.8
+        "deviation_pct": -8.9
       },
       {
         "month": 4,
         "month_name": "Apr",
         "avg_price": 1470.0,
-        "deviation_pct": -9.6
+        "deviation_pct": -9.7
       },
       {
         "month": 5,
@@ -143,7 +143,7 @@
         "month": 8,
         "month_name": "Aug",
         "avg_price": 1735.0,
-        "deviation_pct": 6.7
+        "deviation_pct": 6.6
       },
       {
         "month": 9,
@@ -166,8 +166,8 @@
       {
         "month": 12,
         "month_name": "Dec",
-        "avg_price": 1683.0,
-        "deviation_pct": 3.4
+        "avg_price": 1687.0,
+        "deviation_pct": 3.6
       }
     ],
     "best_months": [
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2855.0,
+      "end_price": 2856.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 112.0
+      "change_pct": 112.1
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 231.0,
+      "last_90d_rain_mm": 222.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 93.68,
-      "monthly_change_pct": 1.52,
+      "current_rate": 93.58,
+      "monthly_change_pct": 1.14,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -258,7 +258,7 @@
     },
     {
       "auctioneer": "Mas Enterprises, Vandanmettu",
-      "premium_pct": 0.46,
+      "premium_pct": 0.45,
       "n_obs": 424
     },
     {
@@ -283,8 +283,8 @@
     },
     {
       "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
-      "premium_pct": 0.12,
-      "n_obs": 352
+      "premium_pct": 0.11,
+      "n_obs": 353
     },
     {
       "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
@@ -328,7 +328,7 @@
     },
     {
       "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
-      "premium_pct": -0.26,
+      "premium_pct": -0.25,
       "n_obs": 432
     },
     {
@@ -343,8 +343,8 @@
     },
     {
       "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
-      "premium_pct": -0.45,
-      "n_obs": 73
+      "premium_pct": -0.42,
+      "n_obs": 74
     },
     {
       "auctioneer": "Cardamom Planters' Association, Santhanpara",
@@ -500,7 +500,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92855/kg are 4.4x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9643/kg, rising ~5% per year with labour inflation. Current prices at \u20b92856/kg are 4.4x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
