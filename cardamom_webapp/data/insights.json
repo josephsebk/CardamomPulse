@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:17:41.276027Z",
+  "updated_at": "2027-01-02T18:40:29.333404Z",
   "price_timeline": {
     "yearly_summary": [
       {
@@ -89,8 +89,8 @@
     ],
     "date_range": {
       "start": "2014-11-07",
-      "end": "2027-01-01",
-      "total_trading_days": 3293
+      "end": "2027-01-02",
+      "total_trading_days": 3294
     },
     "all_time_high": 4675.0,
     "all_time_low": 495.0
@@ -100,8 +100,8 @@
       {
         "month": 1,
         "month_name": "Jan",
-        "avg_price": 1738.0,
-        "deviation_pct": 6.7
+        "avg_price": 1741.0,
+        "deviation_pct": 7.0
       },
       {
         "month": 2,
@@ -131,13 +131,13 @@
         "month": 6,
         "month_name": "Jun",
         "avg_price": 1518.0,
-        "deviation_pct": -6.7
+        "deviation_pct": -6.8
       },
       {
         "month": 7,
         "month_name": "Jul",
         "avg_price": 1647.0,
-        "deviation_pct": 1.2
+        "deviation_pct": 1.1
       },
       {
         "month": 8,
@@ -155,13 +155,13 @@
         "month": 10,
         "month_name": "Oct",
         "avg_price": 1630.0,
-        "deviation_pct": 0.2
+        "deviation_pct": 0.1
       },
       {
         "month": 11,
         "month_name": "Nov",
         "avg_price": 1664.0,
-        "deviation_pct": 2.3
+        "deviation_pct": 2.2
       },
       {
         "month": 12,
@@ -221,10 +221,10 @@
       "driver": "Guatemala thrips crisis collapsed 46-75% of global exports",
       "direction": "up",
       "start_price": 1347.0,
-      "end_price": 2829.0,
+      "end_price": 2744.0,
       "peak_price": 3320.0,
       "trough_price": 1205.0,
-      "change_pct": 110.1
+      "change_pct": 103.8
     }
   ],
   "drivers": {
@@ -241,12 +241,12 @@
       "impact_note": "Guatemala supplies 60-70% of global cardamom exports. The 2024-25 thrips crisis collapsed exports, driving Indian prices up."
     },
     "rainfall": {
-      "last_90d_rain_mm": 221.0,
+      "last_90d_rain_mm": 220.0,
       "impact_note": "Idukki receives 2,500-3,500mm annually. Excess monsoon rain causes flooding and crop damage. Deficit stress reduces yields."
     },
     "exchange_rate": {
-      "current_rate": 93.56,
-      "monthly_change_pct": 0.61,
+      "current_rate": 93.55,
+      "monthly_change_pct": 1.41,
       "impact_note": "Weaker rupee makes Indian cardamom cheaper globally, boosting export demand and supporting prices."
     }
   },
@@ -258,8 +258,8 @@
     },
     {
       "auctioneer": "Mas Enterprises, Vandanmettu",
-      "premium_pct": 0.45,
-      "n_obs": 424
+      "premium_pct": 0.46,
+      "n_obs": 425
     },
     {
       "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
@@ -283,7 +283,7 @@
     },
     {
       "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
-      "premium_pct": 0.11,
+      "premium_pct": 0.1,
       "n_obs": 353
     },
     {
@@ -338,8 +338,8 @@
     },
     {
       "auctioneer": "Header Systems (India) Limited, Nedumkandam",
-      "premium_pct": -0.4,
-      "n_obs": 447
+      "premium_pct": -0.41,
+      "n_obs": 448
     },
     {
       "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
@@ -398,7 +398,7 @@
         "estimated_roi_pct": 452.0
       }
     ],
-    "current_price_to_cost": 4.2,
+    "current_price_to_cost": 4.1,
     "cost_floor_history": [
       {
         "year": 2014,
@@ -485,7 +485,7 @@
     },
     {
       "question": "Is it a good time to plant new cardamom?",
-      "answer": "Current prices are 4.2x the estimated cost floor \u2014 historically very profitable. However, high prices trigger planting booms. The 2024-25 planting wave will likely flood the market by 2027-28, potentially crashing prices. Consider planting when prices are depressed (1-2x cost) for better long-term returns.",
+      "answer": "Current prices are 4.1x the estimated cost floor \u2014 historically very profitable. However, high prices trigger planting booms. The 2024-25 planting wave will likely flood the market by 2027-28, potentially crashing prices. Consider planting when prices are depressed (1-2x cost) for better long-term returns.",
       "category": "planting"
     },
     {
@@ -505,7 +505,7 @@
     },
     {
       "question": "What is the cost floor for cardamom farming?",
-      "answer": "The estimated production cost is ~\u20b9677/kg, rising ~5% per year with labour inflation. Current prices at \u20b92828/kg are 4.2x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
+      "answer": "The estimated production cost is ~\u20b9677/kg, rising ~5% per year with labour inflation. Current prices at \u20b92743/kg are 4.1x the cost floor. Prices rarely stay below 1.5x cost for long because farmers abandon cultivation, reducing future supply.",
       "category": "economics"
     }
   ]
